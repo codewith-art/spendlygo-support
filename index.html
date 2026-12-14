@@ -12,7 +12,7 @@
       rel="canonical"
       href="https://codewith-art.github.io/spendlygo-support/"
     />
-    <link rel="icon" href="./AppIcon-20@3x.png" />
+    <link rel="icon" href="./assets/app-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="SpendlyGo" />
     <meta
@@ -163,7 +163,7 @@
       <div class="wrap top">
         <a class="brand" href="./"
           ><img
-            src="./AppIcon-20@3x.png"
+            src="./assets/app-icon.png"
             width="34"
             height="34"
             alt=""
@@ -196,7 +196,7 @@
         <a
           class="nav-cta"
           href="https://apps.apple.com/ch/app/spendlygo/id6754088390?l=en-GB"
-          >App Store
+          >Download free
           <svg
             class="icon"
             viewBox="0 0 24 24"
@@ -213,30 +213,36 @@
     <main id="main">
       <div class="wrap">
         <section class="hero">
-          <div>
-            <p class="label">Receipt scanner for iPhone</p>
-            <h1>Receipts,<br /><em>in order.</em></h1>
+          <div class="hero-copy">
+            <p class="label">
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M8 3H4v5m12-5h4v5M4 16v5h4m12-5v5h-4M3 12h18" />
+              </svg>
+              AI receipt scanner for iPhone
+            </p>
+            <h1>Scan receipts.<br /><em>Stay organized.</em></h1>
             <p class="intro">
-              Scan receipts on your iPhone. Review the details, separate
-              business expenses, and send organized records to your accountant.
+              Your iPhone reads the merchant, total and tax. Review business
+              expenses and send your accountant a CSV or PDF for free.
             </p>
             <div class="actions">
               <a
-                class="button"
                 href="https://apps.apple.com/ch/app/spendlygo/id6754088390?l=en-GB"
-                ><svg
-                  class="icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect x="6" y="2" width="12" height="20" rx="3" />
-                  <path d="M10 18h4" /></svg
-                >Download free on the App Store</a
-              ><a class="secondary" href="#how-it-works"
+                ><img
+                  src="assets/app-store.svg"
+                  alt="Download free on the App Store"
+                  width="174"
+                  height="58"
+              /></a>
+              <a class="secondary" href="#how-it-works"
                 >See how it works
                 <svg
                   class="icon"
@@ -247,36 +253,37 @@
                   stroke-linejoin="round"
                   aria-hidden="true"
                 >
-                  <path d="M12 4v15m-6-6 6 6 6-6" /></svg
+                  <path d="M5 9l7 7 7-7" /></svg
               ></a>
             </div>
-            <p class="fine">10 free scans every month · iOS 26.0 or later</p>
+            <p class="fine">
+              <strong>10 free scans every month</strong> · iOS 26.0 or later
+            </p>
           </div>
-          <figure class="stage">
-            <div class="sheet" aria-hidden="true">
-              <b>EXPENSE RECEIPT</b><span>SWISS RAIL</span>
-              <hr />
-              <span>Travel</span><strong>CHF 42.00</strong><i></i>
+          <div class="stage">
+            <div class="handset insights">
+              <img
+                src="assets/insights.webp"
+                width="580"
+                height="1261"
+                alt="Insights showing monthly expenses in Swiss francs, business spending and recorded tax"
+              />
             </div>
-            <div class="handset">
+            <div class="handset library">
               <img
                 src="assets/receipts.webp"
                 srcset="
                   assets/receipts.webp       420w,
                   assets/receipts-large.webp 680w
                 "
-                sizes="(max-width:600px) 175px, 230px"
-                alt="SpendlyGo’s searchable receipt list with merchants, categories and Swiss franc amounts"
+                sizes="(max-width: 700px) 45vw, (max-width: 1200px) 22vw, 258px"
+                alt="Searchable receipt library with merchants, categories and totals in Swiss francs"
                 width="420"
                 height="913"
                 fetchpriority="high"
               />
             </div>
-            <figcaption>
-              <span class="dot"></span> In the app <span>/</span> Receipt
-              library
-            </figcaption>
-          </figure>
+          </div>
         </section>
         <div class="proof">
           <div>
@@ -292,7 +299,7 @@
               <path d="M8 3H4v5m12-5h4v5M4 16v5h4m12-5v5h-4M3 12h18" /></svg
             ><span
               ><b>On-device AI</b
-              ><small>Reads the details on your iPhone</small></span
+              ><small>Reads receipts on your iPhone</small></span
             >
           </div>
           <div>
@@ -325,24 +332,26 @@
               <path d="M3 7V5h6l3 3h9v12H3z" /></svg
             ><span
               ><b>Accountant-ready exports</b
-              ><small>Share records in familiar formats</small></span
+              ><small>CSV and PDF included free</small></span
             >
           </div>
         </div>
         <section id="how-it-works" class="section">
           <p class="label">How it works</p>
-          <h2>From scan to handoff.</h2>
+          <h2>From receipt to expense report</h2>
           <div class="steps">
             <article>
-              <div class="peek">
-                <img
+              <a
+                href="assets/scan.webp"
+                class="peek"
+                aria-label="Enlarge screenshot — Options for capturing or importing a receipt"
+                ><img
                   loading="lazy"
                   width="420"
                   height="913"
                   src="assets/scan.webp"
                   alt="Options for capturing or importing a receipt"
-                />
-              </div>
+              /></a>
               <div class="step-title">
                 <span>01</span>
                 <h3>Scan or import</h3>
@@ -350,15 +359,17 @@
               <p>Photograph a receipt or bring in an image or PDF.</p>
             </article>
             <article>
-              <div class="peek">
-                <img
+              <a
+                href="assets/detail.webp"
+                class="peek"
+                aria-label="Enlarge screenshot — Extracted receipt fields in the detail view"
+                ><img
                   loading="lazy"
                   width="420"
                   height="913"
                   src="assets/detail.webp"
                   alt="Extracted receipt fields in the detail view"
-                />
-              </div>
+              /></a>
               <div class="step-title">
                 <span>02</span>
                 <h3>Check the details</h3>
@@ -366,15 +377,17 @@
               <p>Review the merchant, total and tax before you save.</p>
             </article>
             <article>
-              <div class="peek">
-                <img
+              <a
+                href="assets/receipts.webp"
+                class="peek"
+                aria-label="Enlarge screenshot — Receipts organized by date"
+                ><img
                   loading="lazy"
                   width="420"
                   height="913"
                   src="assets/receipts.webp"
                   alt="Receipts organized by date"
-                />
-              </div>
+              /></a>
               <div class="step-title">
                 <span>03</span>
                 <h3>File each expense</h3>
@@ -382,15 +395,17 @@
               <p>Add a category, project or note so you can find it later.</p>
             </article>
             <article>
-              <div class="peek">
-                <img
+              <a
+                href="assets/reports.webp"
+                class="peek"
+                aria-label="Enlarge screenshot — Report and export options in SpendlyGo"
+                ><img
                   loading="lazy"
                   width="420"
                   height="913"
                   src="assets/reports.webp"
                   alt="Report and export options in SpendlyGo"
-                />
-              </div>
+              /></a>
               <div class="step-title">
                 <span>04</span>
                 <h3>Share your records</h3>
@@ -405,90 +420,49 @@
             >Watch the product demo on YouTube ↗</a
           >
         </section>
+        <dialog id="screen-preview" aria-labelledby="preview-title">
+          <div class="preview-bar">
+            <h2 id="preview-title">App preview</h2>
+            <form method="dialog">
+              <button aria-label="Close preview" autofocus>×</button>
+            </form>
+          </div>
+          <div class="preview-image"></div>
+        </dialog>
         <section class="month" id="month-close">
           <div>
-            <p class="label">Month close · Premium</p>
-            <h2>One month.<br /><em>One handoff.</em></h2>
+            <p class="label">Month close</p>
+            <h2>One ZIP for<br />your accountant</h2>
             <p>
-              Review business expenses, check VAT lines and resolve possible
-              duplicates. When the month is ready, share one ZIP with your
-              accountant.
+              Check VAT, spot possible duplicates and see which business
+              receipts still need attention. Preview the month for free, then
+              use Premium to share the complete package.
             </p>
-            <a href="#pricing"
-              >Compare plans
-              <svg
-                class="icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M4 12h15m-6-6 6 6-6 6" /></svg
-            ></a>
-          </div>
-          <div class="package">
-            <p class="label">Inside the month close ZIP</p>
-            <ul>
-              <li>
-                <svg
-                  class="icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6" /></svg
-                >Expenses CSV
-              </li>
-              <li>
-                <svg
-                  class="icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6" /></svg
-                >VAT summary
-              </li>
-              <li>
-                <svg
-                  class="icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6" /></svg
-                >PDF report
-              </li>
-              <li>
-                <svg
-                  class="icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6" /></svg
-                >Receipt documents
-              </li>
+            <ul class="package">
+              <li>Expenses CSV</li>
+              <li>VAT summary</li>
+              <li>PDF report</li>
+              <li>Receipt documents</li>
             </ul>
+            <a class="button" href="#pricing"
+              >Compare plans <span aria-hidden="true">↓</span></a
+            >
+          </div>
+          <div class="month-visual">
+            <div class="handset">
+              <img
+                src="assets/month.webp"
+                width="420"
+                height="913"
+                alt="Month close preview with the selected period, total VAT and included receipts"
+                loading="lazy"
+              />
+            </div>
           </div>
         </section>
         <section id="features" class="section">
           <p class="label">Features</p>
-          <h2>Less admin between jobs.</h2>
+          <h2>Spend less time on receipts</h2>
           <div class="benefits">
             <article>
               <svg
@@ -606,110 +580,14 @@
             </article>
           </div>
         </section>
-        <section class="split section" id="privacy-model">
-          <div>
-            <p class="label">Privacy</p>
-            <h2>Your receipts,<br /><em>in your hands.</em></h2>
-            <a class="textlink" href="privacy/">Read the privacy policy →</a>
-          </div>
-          <div class="lines">
-            <h3>On your iPhone</h3>
-            <p>
-              Receipt images, extracted details and edits are stored locally by
-              default. The app reads receipts on-device and uses no third-party
-              advertising trackers. You can export or delete records with its
-              data tools.
-            </p>
-            <h3>When iCloud is available</h3>
-            <p>
-              Receipt images are stored on your iPhone. When you are signed in
-              to iCloud and it is available to SpendlyGo, receipt data can sync
-              automatically through your private Apple account.
-            </p>
-            <h3>When you share</h3>
-            <p>
-              An export contains the records you select. An external integration
-              receives the fields and any documents included in its
-              configuration.
-            </p>
-            <h3>If you choose an external AI model</h3>
-            <p>
-              If you enable Your own model in Settings, SpendlyGo sends
-              recognized receipt text to your chosen AI provider. It masks
-              card-like numbers before sending. Receipt images stay out of the
-              model request, and the API key is stored in the device Keychain.
-            </p>
-          </div>
-        </section>
-        <section id="audience" class="section">
-          <p class="label">Built for your workflow</p>
-          <h2>From the field to the books.</h2>
-          <div class="uses">
-            <article>
-              <h3>Freelancers</h3>
-              <p>
-                File a supply receipt before leaving the shop. Find it by
-                merchant when you prepare your expenses.
-              </p>
-            </article>
-            <article>
-              <h3>Consultants</h3>
-              <p>
-                Add project context to travel and meal expenses so you can
-                explain a client charge later.
-              </p>
-            </article>
-            <article>
-              <h3>Small business owners</h3>
-              <p>
-                Separate personal purchases from business expenses and review
-                VAT at month end.
-              </p>
-            </article>
-            <article>
-              <h3>Accountants & bookkeepers</h3>
-              <p>
-                Receive structured expense data alongside the documents you need
-                to check individual entries.
-              </p>
-            </article>
-          </div>
-        </section>
-        <section class="integration">
-          <svg
-            class="icon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path
-              d="m10 14 4-4m-5 6-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m0 10a4 4 0 0 0 6 0l5-5a4 4 0 0 0-6-6l-2 2"
-              transform="translate(1 0) scale(.9)"
-            />
-          </svg>
-          <div>
-            <p class="label">Advanced integrations</p>
-            <h2>Connect your accounting workflow.</h2>
-            <p>
-              Use CSV for spreadsheet or accounting imports and PDF for a
-              readable summary. With Premium, configure a custom webhook and map
-              receipt fields to your destination. QuickBooks Online and Xero
-              templates are starting points that require your endpoint details,
-              permissions and testing.
-            </p>
-          </div>
-        </section>
         <section class="section" id="pricing">
           <p class="label">Pricing</p>
-          <h2>Start with your next receipt.</h2>
+          <h2>Choose your plan</h2>
           <div class="plans">
             <article>
               <h3>Free</h3>
               <strong>CHF 0</strong>
-              <p>For a handful of expenses each month.</p>
+              <p>For occasional business expenses.</p>
               <ul>
                 <li>
                   <svg
@@ -784,7 +662,7 @@
             <article>
               <h3>Premium</h3>
               <strong>Unlimited scans</strong>
-              <p>For busy months and a complete accounting handoff.</p>
+              <p>For regular scanning and monthly reports.</p>
               <ul>
                 <li>
                   <svg
@@ -797,7 +675,7 @@
                     aria-hidden="true"
                   >
                     <path d="m5 12 4 4 10-10" /></svg
-                  >Everything in Free
+                  >All Free features
                 </li>
                 <li>
                   <svg
@@ -827,9 +705,9 @@
                 </li>
               </ul>
               <p>
-                Monthly and yearly subscriptions. The Swiss storefront lists CHF
-                5.00 and CHF 39.95. Check the price and billing period in the
-                app before subscribing.
+                Choose monthly or yearly in the app. Swiss App Store prices are
+                CHF 5.00 and CHF 39.95. Confirm the billing period and price
+                before subscribing.
               </p>
             </article>
           </div>
@@ -839,10 +717,106 @@
             Account. Prices vary by storefront.
           </p>
         </section>
+        <section class="split section" id="privacy-model">
+          <div>
+            <p class="label">Privacy</p>
+            <h2>Where your data goes</h2>
+            <a class="textlink" href="privacy/">Read the privacy policy →</a>
+          </div>
+          <div class="lines">
+            <h3>On your iPhone</h3>
+            <p>
+              Receipt images, extracted details and edits are stored locally by
+              default. The app reads receipts on-device and uses no third-party
+              advertising trackers. You can export or delete records with its
+              data tools.
+            </p>
+            <h3>When iCloud is available</h3>
+            <p>
+              Receipt images are stored on your iPhone. When you are signed in
+              to iCloud and it is available to SpendlyGo, receipt data can sync
+              automatically through your private Apple account.
+            </p>
+            <h3>When you share</h3>
+            <p>
+              An export contains the records you select. An external integration
+              receives the fields and any documents included in its
+              configuration.
+            </p>
+            <h3>If you choose an external AI model</h3>
+            <p>
+              If you enable Your own model in Settings, SpendlyGo sends
+              recognized receipt text to your chosen AI provider. It masks
+              card-like numbers before sending. Receipt images stay out of the
+              model request, and the API key is stored in the device Keychain.
+            </p>
+          </div>
+        </section>
+        <section id="audience" class="section">
+          <p class="label">Built for your workflow</p>
+          <h2>How people use SpendlyGo</h2>
+          <div class="uses">
+            <article>
+              <h3>Freelancers</h3>
+              <p>
+                File a supply receipt before leaving the shop. Find it by
+                merchant when you prepare your expenses.
+              </p>
+            </article>
+            <article>
+              <h3>Consultants</h3>
+              <p>
+                Add project context to travel and meal expenses so you can
+                explain a client charge later.
+              </p>
+            </article>
+            <article>
+              <h3>Small business owners</h3>
+              <p>
+                Separate personal purchases from business expenses and review
+                VAT at month end.
+              </p>
+            </article>
+            <article>
+              <h3>Accountants & bookkeepers</h3>
+              <p>
+                Receive structured expense data alongside the documents you need
+                to check individual entries.
+              </p>
+            </article>
+          </div>
+        </section>
+        <section class="integration">
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="m10 14 4-4m-5 6-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m0 10a4 4 0 0 0 6 0l5-5a4 4 0 0 0-6-6l-2 2"
+              transform="translate(1 0) scale(.9)"
+            />
+          </svg>
+          <div>
+            <p class="label">Advanced integrations</p>
+            <h2>Connect your accounting tools</h2>
+            <p>
+              Use CSV for spreadsheet or accounting imports and PDF for a
+              readable summary. With Premium, configure a custom webhook and map
+              receipt fields to your destination. QuickBooks Online and Xero
+              templates are starting points that require your endpoint details,
+              permissions and testing.
+            </p>
+          </div>
+        </section>
         <section class="split section" id="faq">
           <div>
             <p class="label">FAQ</p>
-            <h2>Good to know.</h2>
+            <h2>Common questions</h2>
             <a class="textlink" href="support/">Contact support →</a>
           </div>
           <div class="faq">
@@ -940,7 +914,7 @@
         <section class="closing">
           <div>
             <p class="label">SpendlyGo for iPhone</p>
-            <h2>File your first receipt.</h2>
+            <h2>Scan your first receipt</h2>
             <p>Get 10 free scans each calendar month.</p>
             <a
               href="https://apps.apple.com/ch/app/spendlygo/id6754088390?l=en-GB"
@@ -970,7 +944,7 @@
     <footer class="wrap">
       <a class="brand" href="./"
         ><img
-          src="./AppIcon-20@3x.png"
+          src="./assets/app-icon.png"
           width="34"
           height="34"
           alt=""
