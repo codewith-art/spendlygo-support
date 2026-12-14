@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /spendlygo-support/
+Sitemap: https://codewith-art.github.io/spendlygo-support/sitemap.xml
