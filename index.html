@@ -1,1041 +1,990 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>SpendlyGo - AI Receipt Scanner & ERP Integration for iPhone</title>
-  <meta name="description" content="Turn receipts into ERP-ready data in seconds. SpendlyGo uses on-device AI to scan, extract, and organize expenses. Sync to NetSuite, QuickBooks, Xero, or any accounting system. Private, fast, accurate. Try 10 scans free." />
-  
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://spendlygo.app/" />
-  <meta property="og:title" content="SpendlyGo – AI Receipt Scanner & ERP Integration" />
-  <meta property="og:description" content="Turn receipts into ERP-ready data in seconds. On-device AI extraction, sync to NetSuite, QuickBooks, Xero. Private & fast." />
-  <meta property="og:image" content="https://spendlygo.app/og-image.png" />
-  
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:url" content="https://spendlygo.app/" />
-  <meta name="twitter:title" content="SpendlyGo – AI Receipt Scanner & ERP Integration" />
-  <meta name="twitter:description" content="Turn receipts into ERP-ready data in seconds. On-device AI extraction, sync to NetSuite, QuickBooks, Xero." />
-  <meta name="twitter:image" content="https://spendlygo.app/og-image.png" />
-  
-  <style>
-    :root{
-      --bg:#03050c;
-      --surface:#0b1324;
-      --surface-soft:#141d32;
-      --muted:#a0acc1;
-      --text:#fbfdff;
-      --brand:#6b7bff;
-      --brand-2:#7df2ff;
-      --border:rgba(255,255,255,.09);
-      --radius:26px;
-      --shadow:0 25px 50px rgba(4,8,18,.4);
-      --gradient-brand:linear-gradient(120deg,var(--brand),var(--brand-2));
-      --transition-lift:transform .2s ease,box-shadow .2s ease;
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    html,body{height:100%}
-    body{margin:0;font-size:clamp(15px,4vw,17px);line-height:1.55;font-family:"SF Pro Display","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:
-      radial-gradient(900px 520px at 80% -30%,rgba(114,132,255,.35),transparent),
-      radial-gradient(900px 520px at 0% -15%,rgba(125,242,255,.3),transparent),
-      linear-gradient(105deg,#03050c 0%,#040815 60%,#0f2141 100%),
-      var(--bg);}
-    a{color:inherit;text-decoration:none}
-    a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--brand-2);outline-offset:2px}
-    .container{max-width:1180px;margin:0 auto;padding:clamp(16px,5vw,32px) clamp(16px,5vw,32px) clamp(32px,8vw,64px)}
-    header{position:sticky;top:0;background:rgba(3,5,12,.85);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08);z-index:50}
-    .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px clamp(16px,5vw,32px)}
-    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;z-index:51}
-    .logo{width:38px;height:38px;border-radius:12px;background:var(--gradient-brand);box-shadow:0 12px 24px rgba(91,107,255,.35)}
-    .brand span{font-weight:700}
-    .nav nav{display:flex;align-items:center;gap:8px}
-    .nav a.link{padding:12px 16px;border-radius:999px;text-decoration:none;color:var(--muted);transition:color .2s ease,background .2s ease;white-space:nowrap}
-    .nav a.link:hover,.nav a.link.active{color:var(--text);background:rgba(255,255,255,.04)}
-    .mobile-menu-toggle{display:none;background:none;border:none;color:var(--text);font-size:28px;cursor:pointer;padding:8px;line-height:1;z-index:51;position:relative}
-    .mobile-menu-toggle:focus-visible{outline:2px solid var(--brand-2);outline-offset:2px;border-radius:8px}
-
-    .hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(20px,4vw,32px);align-items:stretch;padding:clamp(20px,4vw,32px) 0 10px}
-    .hero>*{min-width:0}
-    .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
-    .card.pad{padding:clamp(20px,5vw,34px)}
-    h1{font-size:clamp(28px,7vw,58px);line-height:1.05;margin:0}
-    h2{font-size:clamp(22px,5vw,34px);margin:0}
-    h3{font-size:clamp(18px,4vw,24px);margin:0}
-    p.lead{color:var(--muted);margin:10px 0 0;font-size:clamp(15px,3.5vw,18px)}
-    .grid{display:grid;gap:clamp(16px,4vw,24px)}
-    .grid.two{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-    .grid.three{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:999px;padding:14px 24px;background:var(--gradient-brand);color:#fff;font-weight:600;cursor:pointer;box-shadow:0 12px 28px rgba(91,107,255,.3);transition:var(--transition-lift);text-decoration:none;min-height:44px}
-    .btn:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(91,107,255,.4)}
-    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.18);color:var(--text);box-shadow:none}
-    .btn.ghost:hover{background:rgba(255,255,255,.04);box-shadow:0 8px 16px rgba(0,0,0,.2)}
-    .cta-row{display:flex;gap:12px;flex-wrap:wrap}
-    .hero-left{display:flex;flex-direction:column;gap:32px}
-    .hero-left p{margin:0}
-    .promo-copy{color:var(--muted);margin:8px 0 0;font-size:16px;max-width:520px}
-    .hero-right{display:flex;flex-direction:column;gap:24px;text-align:center}
-    .hero-right p{margin:0;color:var(--muted)}
-    .device-frame{width:100%;border-radius:32px;padding:0;background:radial-gradient(circle at 30% 0%,rgba(255,255,255,.08),rgba(0,0,0,.92));box-shadow:0 25px 70px rgba(3,5,12,.55)}
-    .device-frame video{width:100%;border-radius:26px;display:block;background:#000}
-    .qr-row{display:flex;gap:clamp(12px,3vw,18px);align-items:center;border:1px solid var(--border);border-radius:24px;padding:clamp(14px,3vw,18px) clamp(16px,4vw,22px);background:rgba(255,255,255,.05);width:100%;justify-content:flex-start;text-align:left;flex-wrap:wrap}
-    .qr-row img{width:clamp(80px,25vw,120px);height:clamp(80px,25vw,120px);border-radius:20px;background:#fff;padding:10px;box-shadow:0 15px 30px rgba(0,0,0,.25);flex-shrink:0}
-    .qr-row span{display:block;color:var(--muted);font-size:clamp(13px,3vw,14px)}
-    .store-btn{width:auto}
-    .stat-line{display:flex;gap:clamp(16px,4vw,24px);flex-wrap:wrap;color:var(--muted);font-size:clamp(14px,3vw,15px)}
-    .stat-line strong{display:block;color:var(--text);font-size:clamp(18px,4vw,22px)}
-    .pill-list{display:flex;flex-wrap:wrap;gap:12px}
-    .pill{padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.1);font-size:14px;color:#dbe8ff}
-    .feature-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:clamp(10px,2vw,14px);margin-top:16px}
-    .feature{padding:clamp(12px,3vw,14px);border-radius:18px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02)}
-    .feature strong{display:block;font-size:clamp(14px,3.5vw,16px);margin-bottom:4px}
-    .feature span{font-size:clamp(12px,2.8vw,13px);color:var(--muted)}
-    .action-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:28px}
-    .action-card{padding:20px;border-radius:20px;background:var(--surface);border:1px solid rgba(255,255,255,.08);box-shadow:0 16px 30px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:8px}
-    .action-card strong{font-size:18px}
-    .action-card span{font-size:14px;color:var(--muted)}
-    .action-card a{color:var(--brand-2);font-weight:600;font-size:14px}
-    .utility-grid{margin-top:46px}
-    .utility-card{background:linear-gradient(135deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border:1px solid var(--border);border-radius:22px;padding:clamp(20px,4vw,28px);display:flex;flex-direction:column;gap:12px}
-    .utility-card h3{margin:0;font-size:clamp(18px,4vw,20px)}
-    .utility-card p{margin:0;color:var(--muted);font-size:clamp(14px,3vw,16px)}
-    .utility-card a{color:var(--brand-2);font-weight:600;font-size:clamp(13px,3vw,14px)}
-    .eyebrow{font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:var(--muted);margin:0;font-weight:600}
-    .checklist{list-style:none;padding-left:0;margin:0}
-    .checklist li{margin-bottom:8px;color:var(--muted)}
-    .checklist li::before{content:'— ';color:var(--brand)}
-    .features-grid .card{min-height:100%}
-
-    /* New Sections */
-    .section-header{text-align:center;max-width:720px;margin:0 auto 48px}
-    .section-lead{color:var(--muted);font-size:18px;margin:12px 0 0}
-    
-    /* How It Works */
-    .how-it-works{margin:64px 0}
-    .steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(16px,4vw,24px);margin-top:clamp(24px,5vw,32px)}
-    .step-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:clamp(20px,4vw,28px);text-align:center;position:relative;transition:var(--transition-lift)}
-    .step-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.3)}
-    .step-number{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--brand-2)}
-    .step-icon{font-size:48px;margin-bottom:16px}
-    .step-card h3{margin:0 0 8px;font-size:20px}
-    .step-card p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
-    
-    /* Features Section */
-    .features-section{margin:64px 0}
-    .features-grid-large{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(16px,4vw,24px);margin-top:clamp(24px,5vw,32px);align-items:stretch}
-    .feature-card-large{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:clamp(20px,4vw,32px);transition:var(--transition-lift);display:flex;flex-direction:column;height:100%}
-    .feature-card-large:hover{transform:translateY(-2px);box-shadow:0 20px 40px rgba(0,0,0,.3)}
-    .feature-card-large.feature-highlight{grid-column:span 2;background:linear-gradient(135deg,rgba(107,123,255,.08),rgba(125,242,255,.08))}
-    .feature-icon{font-size:40px;margin-bottom:16px;display:block}
-    .feature-card-large h3{margin:0 0 12px;font-size:22px}
-    .feature-card-large>p{margin:0 0 16px;color:var(--muted);line-height:1.6}
-    .feature-benefits{list-style:none;padding:0;margin:16px 0 0;flex-grow:0}
-    .feature-benefits li{padding:8px 0 8px 28px;color:var(--muted);font-size:15px;position:relative}
-    .feature-benefits li::before{content:'✓';position:absolute;left:0;color:var(--brand-2);font-weight:700}
-    .screenshot-hint{margin-top:auto;padding-top:16px;text-align:center;font-size:14px;color:var(--brand-2);opacity:.7;transition:opacity .2s ease}
-    .has-screenshot-hover{position:relative;cursor:pointer}
-    .has-screenshot-hover:hover .screenshot-hint{opacity:0}
-    .feature-screenshot-overlay{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(3,5,12,.98);backdrop-filter:blur(8px);border-radius:20px;opacity:0;pointer-events:none;transition:opacity .3s ease;display:flex;align-items:center;justify-content:center;padding:24px;z-index:10}
-    .has-screenshot-hover:hover .feature-screenshot-overlay{opacity:1;pointer-events:auto}
-    .feature-screenshot-overlay img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-    
-    /* Pricing Section */
-    .pricing-section{margin:64px 0}
-    .pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(20px,5vw,32px);margin-top:clamp(24px,5vw,32px);max-width:900px;margin-left:auto;margin-right:auto}
-    .pricing-card{background:var(--surface);border:2px solid var(--border);border-radius:24px;padding:clamp(20px,4vw,32px);display:flex;flex-direction:column;transition:var(--transition-lift),border-color .2s ease;position:relative}
-    .pricing-card:hover{transform:translateY(-4px);box-shadow:0 24px 48px rgba(0,0,0,.35)}
-    .pricing-card.featured{border-color:var(--brand);box-shadow:0 20px 40px rgba(107,123,255,.25)}
-    .pricing-card.featured:hover{box-shadow:0 28px 56px rgba(107,123,255,.35)}
-    .pricing-badge{position:absolute;top:-12px;right:clamp(16px,4vw,24px);background:var(--gradient-brand);color:#fff;padding:6px 16px;border-radius:999px;font-size:clamp(11px,2.5vw,12px);font-weight:700;letter-spacing:.05em}
-    .pricing-header{text-align:center;padding-bottom:24px;border-bottom:1px solid var(--border)}
-    .pricing-header h3{margin:0 0 16px;font-size:24px}
-    .pricing-amount{display:flex;align-items:baseline;justify-content:center;gap:4px;margin-bottom:8px}
-    .pricing-amount .price{font-size:clamp(36px,10vw,48px);font-weight:700;background:var(--gradient-brand);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-    .pricing-amount .period{font-size:18px;color:var(--muted)}
-    .pricing-desc{color:var(--muted);font-size:14px;margin:0}
-    .pricing-features{list-style:none;padding:24px 0;margin:0;flex-grow:1}
-    .pricing-features li{padding:10px 0 10px 32px;font-size:15px;position:relative;color:var(--text)}
-    .pricing-features li.included::before{content:'✓';position:absolute;left:0;color:var(--brand-2);font-weight:700;font-size:18px}
-    .pricing-features li.not-included{color:var(--muted);opacity:.5}
-    .pricing-features li.not-included::before{content:'✕';position:absolute;left:0;color:var(--muted);font-size:16px}
-    .pricing-card .btn{width:100%;justify-content:center;margin-top:auto}
-    .pricing-note{text-align:center;color:var(--muted);font-size:14px;margin-top:32px;max-width:700px;margin-left:auto;margin-right:auto}
-    
-    /* Trust Section */
-    .trust-section{margin:64px 0}
-    .trust-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(16px,4vw,24px);margin-top:clamp(24px,5vw,32px)}
-    .trust-badge{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:clamp(20px,4vw,28px);text-align:center}
-    .trust-icon{font-size:48px;margin-bottom:12px}
-    .trust-badge h4{margin:0 0 8px;font-size:18px}
-    .trust-badge p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
-    .stats-row{display:flex;gap:clamp(20px,5vw,32px);justify-content:center;flex-wrap:wrap;margin-top:clamp(32px,6vw,48px);padding:clamp(20px,5vw,32px);background:rgba(255,255,255,.02);border-radius:20px;border:1px solid var(--border)}
-    .stat-item{text-align:center;min-width:100px}
-    .stat-item strong{display:block;font-size:clamp(24px,6vw,32px);background:var(--gradient-brand);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:4px}
-    .stat-item span{display:block;color:var(--muted);font-size:13px}
-    
-    /* Support Section */
-    .support-section{margin:64px 0}
-    
-    /* Final CTA */
-    .cta-final{margin:64px 0 32px}
-    .cta-final-content{text-align:center;max-width:720px;margin:0 auto;padding:clamp(32px,8vw,48px) clamp(20px,5vw,32px)!important}
-    .cta-final h2{margin:0 0 16px}
-    .cta-final .lead{margin:0 0 28px}
-    .cta-final .cta-row{justify-content:center}
-
-    /* Accordion */
-    details{border:1px solid var(--border);border-radius:12px;padding:12px 16px;background:rgba(255,255,255,.02)}
-    details+details{margin-top:12px}
-    summary{cursor:pointer;font-weight:600}
-
-    /* Form */
-    form{display:grid;gap:12px}
-    label{font-weight:600;font-size:clamp(14px,3vw,16px)}
-    input,textarea,button[type="submit"]{width:100%;padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:#0b1220;color:var(--text);font-size:clamp(14px,3vw,16px)}
-    textarea{min-height:120px;resize:vertical}
-    button[type="submit"]{min-height:44px}
-    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    .hint{color:var(--muted);font-size:clamp(13px,2.8vw,14px)}
-    .success,.error{display:none;margin-top:10px;padding:10px;border-radius:10px}
-    .success{background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.5)}
-    .error{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.5)}
-
-    footer{margin-top:40px;border-top:1px solid var(--border);padding:24px 0;color:var(--muted)}
-    footer .links{display:flex;gap:clamp(10px,3vw,14px);flex-wrap:wrap;font-size:clamp(13px,3vw,15px)}
-
-    /* Routed sections */
-    .page{display:none}
-    .page.active{display:block}
-    .prose h1,.prose h2,.prose h3{margin:14px 0}
-    .prose p{margin:8px 0}
-    .prose ul{padding-left:18px}
-    .muted{color:var(--muted)}
-
-    /* Mobile Navigation */
-    @media (max-width:768px){
-      .mobile-menu-toggle{display:block}
-      .nav nav{position:fixed;top:0;right:-100%;width:280px;height:100vh;background:var(--surface);border-left:1px solid var(--border);flex-direction:column;align-items:stretch;padding:80px 20px 20px;gap:0;transition:right .3s ease;box-shadow:-10px 0 30px rgba(0,0,0,.3)}
-      .nav nav.open{right:0}
-      .nav a.link{padding:16px 20px;border-radius:12px;display:block;width:100%}
-      .nav a.link[style]{background:var(--gradient-brand)!important;color:#fff!important;text-align:center;margin-top:10px}
-      .mobile-menu-backdrop{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(3,5,12,.85);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:49}
-      .mobile-menu-backdrop.open{opacity:1;pointer-events:auto}
-    }
-
-    /* Tablet and Mobile Breakpoints */
-    @media (max-width:900px){
-      .feature-card-large.feature-highlight{grid-column:span 1}
-    }
-
-    @media (max-width:768px){
-      .hero{grid-template-columns:1fr}
-      h1{line-height:1.1}
-      .section-header{margin-bottom:clamp(24px,6vw,48px)}
-      .feature-list{grid-template-columns:1fr}
-      .qr-row{justify-content:center;text-align:center}
-      .qr-row>div{flex:1;min-width:140px}
-    }
-
-    @media (max-width:660px){
-      .row{grid-template-columns:1fr}
-      .stat-line{gap:16px}
-      .stat-line>div{min-width:100px}
-      .cta-row{flex-direction:column}
-      .cta-row .btn{width:100%}
-    }
-
-    @media (max-width:480px){
-      .feature-list{grid-template-columns:1fr;gap:10px}
-      .steps-grid{grid-template-columns:1fr}
-      .pricing-grid{grid-template-columns:1fr}
-      .trust-grid{grid-template-columns:1fr}
-      .stats-row{gap:16px;padding:20px}
-      .stat-item{min-width:80px}
-    }
-
-    /* Hover effects only on devices that support hover */
-    @media (hover:none){
-      .step-card:hover,.feature-card-large:hover,.pricing-card:hover{transform:none}
-      .has-screenshot-hover:hover .screenshot-hint{opacity:.7}
-      .has-screenshot-hover:hover .feature-screenshot-overlay{opacity:0}
-    }
-
-    /* NEW Badge */
-    .new-badge{display:inline-block;background:linear-gradient(120deg,#ff6b6b,#ffa502);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;margin-left:8px;text-transform:uppercase;letter-spacing:.05em;animation:pulse-badge 2s ease-in-out infinite}
-    @keyframes pulse-badge{0%,100%{box-shadow:0 0 0 0 rgba(255,107,107,.4)}50%{box-shadow:0 0 0 8px rgba(255,107,107,0)}}
-
-    /* Audience Section */
-    .audience-section{margin:64px 0}
-    .audience-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(16px,4vw,24px);margin-top:clamp(24px,5vw,32px)}
-    .audience-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:clamp(20px,4vw,28px);text-align:center;transition:var(--transition-lift)}
-    .audience-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.3)}
-    .audience-icon{font-size:48px;margin-bottom:12px}
-    .audience-card h4{margin:0 0 8px;font-size:20px}
-    .audience-card p{margin:0 0 12px;color:var(--muted);font-size:15px;line-height:1.5}
-    .audience-use-case{font-size:13px;color:var(--brand-2);font-style:italic}
-
-    /* Comparison Table */
-    .comparison-section{margin:64px 0}
-    .comparison-table{width:100%;border-collapse:collapse;margin-top:clamp(24px,5vw,32px);background:var(--surface);border-radius:20px;overflow:hidden;border:1px solid var(--border)}
-    .comparison-table th,.comparison-table td{padding:16px 20px;text-align:left;border-bottom:1px solid var(--border)}
-    .comparison-table th{background:rgba(255,255,255,.03);font-weight:700;font-size:15px}
-    .comparison-table td{font-size:14px;color:var(--muted)}
-    .comparison-table tr:last-child td{border-bottom:none}
-    .comparison-table .highlight-col{background:rgba(107,123,255,.08);color:var(--text)}
-    .comparison-table .check{color:var(--brand-2);font-weight:700}
-    .comparison-table .cross{color:var(--muted);opacity:.5}
-    @media(max-width:768px){.comparison-table{font-size:13px}.comparison-table th,.comparison-table td{padding:12px 10px}}
-  </style>
-</head>
-<body>
-  <header>
-    <div class="container nav">
-      <a class="brand" href="#/">
-        <img class="logo" src="./AppIcon-20@3x.png" alt="SpendlyGo logo" />
-        <span>SpendlyGo</span>
-      </a>
-      <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
-        <span id="menu-icon">☰</span>
-      </button>
-      <nav id="mobile-nav">
-        <a class="link" href="#/">Home</a>
-        <a class="link" href="#features">Features</a>
-        <a class="link" href="#audience">Who It's For</a>
-        <a class="link" href="#pricing">Pricing</a>
-        <a class="link" data-nav href="#/faq">FAQ</a>
-        <a class="link" href="https://apps.apple.com/ch/app/spendlygo/id6754088390" target="_blank" rel="noopener" style="background:linear-gradient(120deg,var(--brand),var(--brand-2));color:#fff;padding:12px 16px;border-radius:999px;font-weight:600">Download</a>
-      </nav>
-    </div>
-    <div class="mobile-menu-backdrop" id="mobile-menu-backdrop"></div>
-  </header>
-
-  <main class="container">
-    <!-- HOME -->
-    <section id="page-home" class="page active">
-      <div class="hero">
-        <section class="card pad hero-left">
-          <div>
-            <p class="eyebrow">On-Device AI • ERP-Ready • Private by Design</p>
-            <h1>Stop Manual Receipt Entry. Scan, Extract, Sync to Your ERP.</h1>
-            <p class="lead">Turn paper receipts into clean, structured data in seconds. SpendlyGo runs AI extraction on your iPhone, organizes expenses intelligently, and syncs directly to NetSuite, QuickBooks, or any ERP system.</p>
-            <p class="promo-copy">No more manual typing. No data entry errors. No privacy compromises. Capture receipts with one tap, let on-device AI extract merchant, date, total, tax, and category—then export to CSV, PDF, or push via webhook to your accounting system. Try 10 scans free.</p>
-          </div>
-          <div class="cta-row">
-            <a class="btn" href="https://apps.apple.com/ch/app/spendlygo/id6754088390" target="_blank" rel="noopener">Download Free on App Store</a>
-            <a class="btn ghost" href="#/pricing">View Pricing</a>
-          </div>
-          <div class="stat-line">
-            <div><strong>On-Device</strong>Privacy first</div>
-            <div><strong>10k+</strong>Receipts processed weekly</div>
-            <div><strong>Any ERP</strong>CSV, PDF, Webhook</div>
-          </div>
-          <div class="feature-list">
-            <article class="feature">
-              <strong>⚡ One-Tap Scanning</strong>
-              <span>Capture receipts in under 3 seconds.</span>
-            </article>
-            <article class="feature">
-              <strong>🧠 On-Device AI</strong>
-              <span>Extract data without sending to cloud.</span>
-            </article>
-            <article class="feature">
-              <strong>🔗 ERP Integration</strong>
-              <span>Sync to NetSuite, QuickBooks, Xero, SAP.</span>
-            </article>
-            <article class="feature">
-              <strong>📊 Smart Export</strong>
-              <span>CSV, PDF, ZIP—formatted for accounting.</span>
-            </article>
-            <article class="feature">
-              <strong>🔍 Powerful Search</strong>
-              <span>Find receipts by merchant, date, tag, amount.</span>
-            </article>
-            <article class="feature">
-              <strong>🔒 Private & Secure</strong>
-              <span>Your data stays on your device by default.</span>
-            </article>
-          </div>
-        </section>
-        <section class="card pad hero-right">
-          <div>
-            <p class="eyebrow">See It In Action</p>
-            <h2>From Receipt to ERP in Seconds</h2>
-            <p class="lead">Watch how SpendlyGo scans, extracts, and organizes expense data-no manual typing required.</p>
-          </div>
-          <div class="device-frame">
-            <iframe 
-              id="demo-video"
-              width="315" 
-              height="560" 
-              src="https://www.youtube.com/embed/NTYsmLHgi_A?autoplay=1&mute=1&loop=1&playlist=NTYsmLHgi_A" 
-              title="SpendlyGo Demo"
-              frameborder="0" 
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-              allowfullscreen
-              style="border-radius: 12px;">
-            </iframe>
-          </div>
-          <div class="qr-row">
-            <img src="./qr_code.png" alt="QR code linking to SpendlyGo on the App Store" />
-            <div>
-              <strong>Download SpendlyGo</strong>
-              <span>Scan the QR or tap below to open the App Store.</span>
-              <div style="margin-top:10px">
-                <a class="btn store-btn" href="https://apps.apple.com/ch/app/spendlygo/id6754088390" target="_blank" rel="noopener">App Store</a>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <!-- HOW IT WORKS -->
-      <section class="how-it-works" id="how-it-works">
-        <div class="section-header">
-          <p class="eyebrow">How It Works</p>
-          <h2>From Paper to ERP in Four Simple Steps</h2>
-          <p class="section-lead">No more manual data entry. No more spreadsheet errors. Just point, scan, and sync.</p>
-        </div>
-        <div class="steps-grid">
-          <article class="step-card">
-            <div class="step-number">1</div>
-            <div class="step-icon">📸</div>
-            <h3>Capture or Import</h3>
-            <p>Snap a photo with your camera, import from Photos, or open PDFs from Files, email, or any app. Multiple sources, one workflow.</p>
-          </article>
-          <article class="step-card">
-            <div class="step-number">2</div>
-            <div class="step-icon">🧠</div>
-            <h3>AI Extracts Data</h3>
-            <p>On-device AI instantly reads merchant, date, total, tax, currency, and category. No cloud upload required.</p>
-          </article>
-          <article class="step-card">
-            <div class="step-number">3</div>
-            <div class="step-icon">📁</div>
-            <h3>Smart Organization</h3>
-            <p>Add tags, projects, cost centers, and notes. Search by merchant, amount, date, or custom fields instantly.</p>
-          </article>
-          <article class="step-card">
-            <div class="step-number">4</div>
-            <div class="step-icon">🔗</div>
-            <h3>Export or Sync</h3>
-            <p>Generate CSV/PDF reports, push to ERP via webhook, or export ZIP bundles. Your workflow, your way.</p>
-          </article>
-        </div>
-      </section>
-      <!-- FEATURES -->
-      <section class="features-section" id="features">
-        <div class="section-header">
-          <p class="eyebrow">Core Features</p>
-          <h2>Everything You Need to Tame Receipt Chaos</h2>
-          <p class="section-lead">Built for accountants, finance teams, freelancers, and anyone who hates manual data entry.</p>
-        </div>
-        
-        <div class="features-grid-large">
-          <article class="feature-card-large">
-            <div class="feature-icon">📸</div>
-            <h3>Capture or Import — Your Choice</h3>
-            <p>Snap receipts with your camera, or import existing photos and PDFs. SpendlyGo handles documents from anywhere — email attachments, Files app, iCloud Drive, or photo library.</p>
-            <ul class="feature-benefits">
-              <li>Camera capture with auto-crop and enhance</li>
-              <li>Import images from Photos library</li>
-              <li>Open PDFs from Files, email, or "Open In" from any app</li>
-              <li>Multi-page PDF support (up to 10 pages)</li>
-              <li>Duplicate detection prevents double entries</li>
-            </ul>
-          </article>
-
-          <article class="feature-card-large">
-            <div class="feature-icon">🧠</div>
-            <h3>Smart AI That Knows Receipts</h3>
-            <p>Advanced machine learning runs directly on your iPhone. AI extracts merchant, date, total, tax, and currency with 95%+ accuracy — and tells you if a document isn't a receipt.</p>
-            <ul class="feature-benefits">
-              <li>Data never leaves your device by default</li>
-              <li>Detects non-receipt documents (no fake data)</li>
-              <li>Manual entry option when needed</li>
-              <li>Supports 20+ currencies and date formats</li>
-            </ul>
-          </article>
-
-          <article class="feature-card-large">
-            <div class="feature-icon">🔍</div>
-            <h3>Smart Receipt Organization</h3>
-            <p>Stop digging through shoeboxes and email folders. SpendlyGo keeps every receipt searchable, taggable, and accessible in seconds.</p>
-            <ul class="feature-benefits">
-              <li>Custom tags, projects, cost centers, and notes</li>
-              <li>Filter by merchant, date range, amount, or category</li>
-              <li>Optional iCloud sync across all your devices</li>
-            </ul>
-          </article>
-
-          <article class="feature-card-large feature-highlight has-screenshot-hover">
-            <div class="feature-icon">🔗</div>
-            <h3>Connect to Any ERP or Accounting Tool</h3>
-            <p>SpendlyGo speaks your accounting system's language. Export structured data that fits your existing finance stack-no manual reformatting required.</p>
-            <ul class="feature-benefits">
-              <li>Pre-built integrations: NetSuite, QuickBooks, Xero, SAP</li>
-              <li>Custom webhooks for any ERP or API endpoint</li>
-              <li>Define field mappings to match your data model</li>
-              <li>Delivery tracking with automatic retry for failed syncs</li>
-            </ul>
-            <div class="screenshot-hint">💡 Hover to see ERP connection settings</div>
-            <div class="feature-screenshot-overlay">
-              <img src="./erp_automation/connections.png" alt="ERP connection settings showing NetSuite, QuickBooks, and custom webhook configurations" />
-            </div>
-          </article>
-
-          <article class="feature-card-large">
-            <div class="feature-icon">📊</div>
-            <h3>Export the Way You Work</h3>
-            <p>Clean CSV files for spreadsheets and ERP imports. Professional PDF summaries for reviews and audits. ZIP bundles with images and metadata for complete records.</p>
-            <ul class="feature-benefits">
-              <li>Customizable CSV columns and date formats</li>
-              <li>PDF reports with receipt thumbnails</li>
-              <li>Bulk export with filters (date range, tags, project)</li>
-            </ul>
-          </article>
-
-          <article class="feature-card-large">
-            <div class="feature-icon">🔒</div>
-            <h3>Privacy First, Always</h3>
-            <p>No ad trackers. No third-party analytics. No selling your purchase data. Receipt scanning and extraction happen on your device by default.</p>
-            <ul class="feature-benefits">
-              <li>On-device processing means your data stays yours</li>
-              <li>Optional iCloud sync-you control storage</li>
-              <li>Instant delete and export tools anytime</li>
-            </ul>
-          </article>
-
-          <article class="feature-card-large feature-highlight">
-            <div class="feature-icon">📅</div>
-            <h3>Receipt Intelligence Timeline <span class="new-badge">New</span></h3>
-            <p>Your receipts now tell a story. SpendlyGo automatically groups receipts by trip, day, or merchant sequence—giving you a contextual memory of your spending.</p>
-            <ul class="feature-benefits">
-              <li>Trip Detection: Multi-day purchases auto-grouped as business trips</li>
-              <li>Day Grouping: All receipts from a busy day organized together</li>
-              <li>Sequence Detection: Coffee → Lunch → Dinner at the same merchant chain</li>
-              <li>Smart Context: AI suggests purposes like "Client Meeting" or "Team Lunch"</li>
-              <li>Manual Groups: Create custom groups for projects or events</li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <!-- WHO IT'S FOR -->
-      <section class="audience-section" id="audience">
-        <div class="section-header">
-          <p class="eyebrow">Who It's For</p>
-          <h2>Built for People Who Value Their Time</h2>
-          <p class="section-lead">Whether you're tracking personal expenses or managing enterprise receipts, SpendlyGo adapts to your workflow.</p>
-        </div>
-        <div class="audience-grid">
-          <article class="audience-card">
-            <div class="audience-icon">💼</div>
-            <h4>Consultants & Freelancers</h4>
-            <p>Track client expenses on the go. Export receipts grouped by project for easy invoicing and tax prep.</p>
-            <span class="audience-use-case">"I bill 3 clients—now each project has its own receipt folder."</span>
-          </article>
-          <article class="audience-card">
-            <div class="audience-icon">📊</div>
-            <h4>Finance Teams</h4>
-            <p>Eliminate manual data entry. Push receipt data directly to your ERP with custom field mappings.</p>
-            <span class="audience-use-case">"We cut expense processing time by 80%."</span>
-          </article>
-          <article class="audience-card">
-            <div class="audience-icon">✈️</div>
-            <h4>Business Travelers</h4>
-            <p>Capture receipts between flights. Timeline view auto-groups your trip expenses for easy reporting.</p>
-            <span class="audience-use-case">"My Tokyo trip receipts were already organized when I landed."</span>
-          </article>
-          <article class="audience-card">
-            <div class="audience-icon">🏢</div>
-            <h4>Small Business Owners</h4>
-            <p>Keep business and personal separate. Tag expenses by category, export for your accountant.</p>
-            <span class="audience-use-case">"Tax season used to take weeks. Now it's a one-click export."</span>
-          </article>
-        </div>
-      </section>
-
-      <!-- PRICING -->
-      <section class="pricing-section" id="pricing">
-        <div class="section-header">
-          <p class="eyebrow">Simple Pricing</p>
-          <h2>Start Free, Upgrade When Ready</h2>
-          <p class="section-lead">Test your real workflow with 10 free scans. No credit card. No commitment.</p>
-        </div>
-        
-        <div class="pricing-grid">
-          <article class="pricing-card">
-            <div class="pricing-header">
-              <h3>Free</h3>
-              <div class="pricing-amount">
-                <span class="price">CHF 0</span>
-              </div>
-              <p class="pricing-desc">Perfect for trying SpendlyGo</p>
-            </div>
-            <ul class="pricing-features">
-              <li class="included">10 total receipt scans</li>
-              <li class="included">On-device AI extraction</li>
-              <li class="included">Basic search and organization</li>
-              <li class="included">Local storage only</li>
-              <li class="not-included">No CSV/PDF/ZIP export</li>
-              <li class="not-included">No ERP sync or webhooks</li>
-              <li class="not-included">No iCloud sync</li>
-            </ul>
-            <a class="btn ghost" href="https://apps.apple.com/ch/app/spendlygo/id6754088390" target="_blank" rel="noopener">Download Free</a>
-          </article>
-
-          <article class="pricing-card featured">
-            <div class="pricing-badge">Most Popular</div>
-            <div class="pricing-header">
-              <h3>Premium</h3>
-              <div class="pricing-amount">
-                <span class="price">CHF 4.99</span>
-                <span class="period">/month</span>
-              </div>
-              <p class="pricing-desc">or CHF 39.99/year (save 33%)</p>
-            </div>
-            <ul class="pricing-features">
-              <li class="included">Unlimited receipt scans</li>
-              <li class="included">On-device AI extraction</li>
-              <li class="included">Advanced search with tags, projects, cost centers</li>
-              <li class="included">Optional iCloud sync</li>
-              <li class="included">CSV, PDF, and ZIP exports</li>
-              <li class="included">ERP sync via webhooks</li>
-              <li class="included">Custom field mappings</li>
-              <li class="included">Delivery tracking and retry logic</li>
-            </ul>
-            <a class="btn" href="https://apps.apple.com/ch/app/spendlygo/id6754088390" target="_blank" rel="noopener">Start Free Trial</a>
-          </article>
-        </div>
-        <p class="pricing-note">All subscriptions managed through Apple. Cancel anytime in iOS Settings. Your receipts remain visible after subscription expires.</p>
-      </section>
-
-      <!-- TRUST SIGNALS -->
-      <section class="trust-section">
-        <div class="section-header">
-          <p class="eyebrow">Trust & Security</p>
-          <h2>Built for Privacy, Designed for Business</h2>
-        </div>
-        <div class="trust-grid">
-          <article class="trust-badge">
-            <div class="trust-icon">🔒</div>
-            <h4>On-Device Processing</h4>
-            <p>AI extraction runs locally on your iPhone. Your receipt data never leaves your device unless you choose to sync.</p>
-          </article>
-          <article class="trust-badge">
-            <div class="trust-icon">🛡️</div>
-            <h4>No Ad Tracking</h4>
-            <p>Zero third-party trackers. We don't sell your data or show ads. Your purchases are your business.</p>
-          </article>
-          <article class="trust-badge">
-            <div class="trust-icon">☁️</div>
-            <h4>Optional iCloud Sync</h4>
-            <p>Keep receipts synced across devices with Apple's encrypted iCloud. You control what gets backed up.</p>
-          </article>
-          <article class="trust-badge">
-            <div class="trust-icon">🔐</div>
-            <h4>Enterprise-Ready Security</h4>
-            <p>Webhook authentication, custom field mapping, and delivery tracking for compliance and audit trails.</p>
-          </article>
-        </div>
-        <div class="stats-row">
-          <div class="stat-item">
-            <strong>10,000+</strong>
-            <span>Receipts processed weekly</span>
-          </div>
-          <div class="stat-item">
-            <strong>95%+</strong>
-            <span>Extraction accuracy</span>
-          </div>
-          <div class="stat-item">
-            <strong>&lt;3 sec</strong>
-            <span>Average scan time</span>
-          </div>
-          <div class="stat-item">
-            <strong>20+</strong>
-            <span>Supported currencies</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- COMPARISON TABLE -->
-      <section class="comparison-section" id="comparison">
-        <div class="section-header">
-          <p class="eyebrow">Why SpendlyGo?</p>
-          <h2>See How We Compare</h2>
-          <p class="section-lead">Privacy-first, ERP-ready, and built for real workflows.</p>
-        </div>
-        <table class="comparison-table">
-          <thead>
-            <tr>
-              <th>Feature</th>
-              <th class="highlight-col">SpendlyGo</th>
-              <th>Expensify</th>
-              <th>Manual Entry</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>On-device AI processing</td>
-              <td class="highlight-col"><span class="check">✓</span></td>
-              <td><span class="cross">✕</span> Cloud only</td>
-              <td><span class="cross">✕</span> N/A</td>
-            </tr>
-            <tr>
-              <td>Privacy (no cloud upload)</td>
-              <td class="highlight-col"><span class="check">✓</span> Default</td>
-              <td><span class="cross">✕</span> Requires upload</td>
-              <td><span class="check">✓</span> Manual</td>
-            </tr>
-            <tr>
-              <td>ERP webhooks</td>
-              <td class="highlight-col"><span class="check">✓</span> Any endpoint</td>
-              <td><span class="check">✓</span> Limited</td>
-              <td><span class="cross">✕</span></td>
-            </tr>
-            <tr>
-              <td>One-time purchase option</td>
-              <td class="highlight-col"><span class="check">✓</span> Coming soon</td>
-              <td><span class="cross">✕</span> Subscription only</td>
-              <td><span class="check">✓</span> Free (time cost)</td>
-            </tr>
-            <tr>
-              <td>Works offline</td>
-              <td class="highlight-col"><span class="check">✓</span> Full functionality</td>
-              <td><span class="cross">✕</span> Limited</td>
-              <td><span class="check">✓</span></td>
-            </tr>
-            <tr>
-              <td>Timeline grouping (trips/days)</td>
-              <td class="highlight-col"><span class="check">✓</span> Automatic</td>
-              <td><span class="cross">✕</span></td>
-              <td><span class="cross">✕</span></td>
-            </tr>
-            <tr>
-              <td>Price</td>
-              <td class="highlight-col"><strong>CHF 4.99/mo</strong></td>
-              <td>$10+/user/mo</td>
-              <td>Your time</td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-
-      <!-- SUPPORT & TRUST -->
-      <section class="support-section">
-        <div class="section-header">
-          <p class="eyebrow">Support & Resources</p>
-          <h2>We're Here to Help</h2>
-        </div>
-        <div class="utility-grid grid three">
-          <article class="utility-card">
-            <p class="eyebrow">Support</p>
-            <h3>Get Help Fast</h3>
-            <p>Email support at spendlygo@outlook.com. We typically respond within 24 hours on business days.</p>
-            <a href="#/contact">Contact support →</a>
-          </article>
-          <article class="utility-card">
-            <p class="eyebrow">FAQs</p>
-            <h3>Quick Answers</h3>
-            <p>Common questions about restoring purchases, upgrading plans, data export, and ERP setup.</p>
-            <a href="#/faq">Browse FAQs →</a>
-          </article>
-          <article class="utility-card">
-            <p class="eyebrow">Privacy</p>
-            <h3>Your Data, Your Control</h3>
-            <p>On-device processing, optional iCloud sync, no ad trackers. Review our full privacy policy.</p>
-            <a href="#/privacy">Read privacy policy →</a>
-          </article>
-        </div>
-      </section>
-
-      <!-- FINAL CTA -->
-      <section class="cta-final">
-        <div class="card pad cta-final-content">
-          <h2>Ready to Stop Manual Receipt Entry?</h2>
-          <p class="lead">Download SpendlyGo free on iOS. Scan 10 receipts, test ERP export, and see how much time you save.</p>
-          <div class="cta-row">
-            <a class="btn" href="https://apps.apple.com/ch/app/spendlygo/id6754088390" target="_blank" rel="noopener">Download on App Store</a>
-            <a class="btn ghost" href="#/pricing">View Pricing</a>
-          </div>
-          <p class="muted" style="margin-top:16px;font-size:14px">10 free scans included. No credit card required. iOS 15+ required.</p>
-        </div>
-      </section>
-    </section>
-
-    <!-- FAQ -->
-    <section id="page-faq" class="page">
-      <div class="grid two">
-        <div class="card pad">
-          <h2>FAQs</h2>
-          <details open>
-            <summary>How do I restore purchases?</summary>
-            <p>Open the app → <strong>Settings → Restore Purchases</strong>. Make sure you’re signed in with the same Apple ID used for purchase.</p>
-          </details>
-          <details>
-            <summary>How do I upgrade to SpendlyGo Premium?</summary>
-            <p>Open the app → <strong>Settings → Premium</strong> to view plans and subscribe via Apple.</p>
-          </details>
-          <details>
-            <summary>Where is my data stored?</summary>
-            <p>By default, data stays on your device. You can enable iCloud sync or connect to your selected ERP destination if configured.</p>
-          </details>
-          <details>
-            <summary>How do I export or delete my data?</summary>
-            <p>You can export receipts from the Report page or individual Receipt pages. To send data to an accounting ERP, go to <strong>Settings → Share Destinations</strong> and add your endpoint. You can also export or delete data under <strong>Settings → Data Tools</strong>.</p>
-          </details>
-        </div>
-        <div class="card pad">
-          <h2>Contact</h2>
-          <p class="lead">We usually reply within 1–2 business days.</p>
-          <form id="support-form" action="https://formspree.io/f/your-endpoint" method="POST">
-            <!-- Replace the action URL with your Formspree endpoint, or switch to mailto: as needed. -->
-            <div class="row">
-              <div>
-                <label for="name">Name</label>
-                <input id="name" name="name" autocomplete="name" required />
-              </div>
-              <div>
-                <label for="email">Email</label>
-                <input id="email" name="email" type="email" autocomplete="email" required />
-              </div>
-            </div>
-            <div class="row">
-              <div>
-                <label for="topic">Topic</label>
-                <input id="topic" name="topic" placeholder="Billing, bug, feature, other" />
-              </div>
-              <div>
-                <label for="device">Device</label>
-                <input id="device" name="device" placeholder="iPhone model, iOS version" />
-              </div>
-            </div>
-            <div>
-              <label for="message">Message</label>
-              <textarea id="message" name="message" required placeholder="Describe the issue or question…"></textarea>
-            </div>
-            <input type="hidden" name="_subject" value="SpendlyGo Support Request" />
-            <button class="btn" type="submit">Send message</button>
-            <div class="success" id="form-success">Thanks! We received your message.</div>
-            <div class="error" id="form-error">Something went wrong. Please email <a href="mailto:spendlygo@outlook.com">spendlygo@outlook.com</a>.</div>
-            <p class="hint">By contacting us, you agree to the <a href="#/privacy">Privacy Policy</a>.</p>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT (standalone route) -->
-    <section id="page-contact" class="page">
-      <div class="card pad">
-        <h2>Contact Support</h2>
-        <p class="lead">Fill out the form and we’ll get back to you. You can also email <a href="mailto:spendlygo@outlook.com">spendlygo@outlook.com</a>.</p>
-        <form id="contact-form" action="https://formspree.io/f/your-endpoint" method="POST">
-          <div class="row">
-            <div>
-              <label for="cname">Name</label>
-              <input id="cname" name="name" required />
-            </div>
-            <div>
-              <label for="cemail">Email</label>
-              <input id="cemail" name="email" type="email" required />
-            </div>
-          </div>
-          <div>
-            <label for="cmessage">Message</label>
-            <textarea id="cmessage" name="message" required></textarea>
-          </div>
-          <button class="btn" type="submit">Send message</button>
-          <div class="success" id="contact-success">Thanks! We received your message.</div>
-          <div class="error" id="contact-error">Something went wrong. Please email <a href="mailto:spendlygo@outlook.com">spendlygo@outlook.com</a>.</div>
-        </form>
-      </div>
-    </section>
-
-    <!-- PRIVACY -->
-    <section id="page-privacy" class="page">
-      <article class="card pad prose">
-        <h1>Privacy Policy</h1>
-        <p><em>Last updated: 2025-10-08</em></p>
-        <h2>Overview</h2>
-        <p>SpendlyGo helps you capture and organize receipts. We aim to process data on device whenever possible and minimize data sharing.</p>
-        <h2>Data You Provide</h2>
-        <ul>
-          <li>Receipt images and text you scan</li>
-          <li>Receipt details you edit (merchant, total, tax, date, category)</li>
-          <li>Optional notes and categories</li>
-        </ul>
-        <h2>How We Process Data</h2>
-        <p>By default, extraction runs on device. You may enable cloud processing to improve recognition. When enabled, relevant receipt text and images may be sent securely to our processing service for extraction, then returned to your device.</p>
-        <h2>Storage &amp; Sync</h2>
-        <p>Receipt data and images are stored locally on your device. If you enable iCloud, data may sync across your devices via Apple. In Business mode, data may sync with your company systems per your workspace configuration.</p>
-        <h2>Purchases</h2>
-        <p>Subscriptions and restores are handled by Apple. We may use RevenueCat to securely manage entitlements and localized pricing; RevenueCat receives purchase metadata needed to validate your subscription. We do not receive your full payment details.</p>
-        <h2>Analytics &amp; Tracking</h2>
-        <p>We do not use third‑party advertising trackers. Any diagnostics are used to improve stability and features.</p>
-        <h2>Your Choices</h2>
-        <ul>
-          <li>On‑device only processing toggle</li>
-          <li>Enable/disable iCloud sync</li>
-          <li>Export or delete your data using the app's data tools</li>
-        </ul>
-        <h2>Security</h2>
-        <p>We use industry‑standard measures to protect data in transit and at rest. No method is 100% secure.</p>
-        <h2>Children</h2>
-        <p>The app is not directed to children under the age required by local law.</p>
-        <h2>Changes</h2>
-        <p>We may update this policy; material changes will be reflected here. Continued use constitutes acceptance.</p>
-        <h2>Contact</h2>
-        <p>Questions? Contact support at the email listed on the App Store page.</p>
-      </article>
-    </section>
-
-    <!-- TERMS -->
-    <section id="page-terms" class="page">
-      <article class="card pad prose">
-        <h1>Terms of Service</h1>
-        <p><em>Last updated: 2025-10-08</em></p>
-        <h2>Introduction</h2>
-        <p>These Terms govern your use of SpendlyGo. By using the app, you agree to these Terms.</p>
-        <h2>Free Tier &amp; Subscriptions</h2>
-        <p>You may scan up to 10 receipts for free. Continued use requires a paid, auto‑renewing subscription billed through Apple. Subscriptions renew unless canceled at least 24 hours before the end of the current period in your Apple ID settings.</p>
-        <h2>Use of the App</h2>
-        <p>You agree to use the app lawfully and not to infringe any rights. You are responsible for the content you scan and store.</p>
-        <h2>Data Processing &amp; Sync</h2>
-        <p>The app processes receipt images and text on device. You can also enable iCloud sync.</p>
-        <h2>Intellectual Property</h2>
-        <p>SpendlyGo, including its UI and underlying technology, is owned by its developer. You receive a limited, revocable license to use the app.</p>
-        <h2>Availability &amp; Changes</h2>
-        <p>We may modify, suspend, or discontinue features at any time. We may update these Terms; continued use constitutes acceptance of changes.</p>
-        <h2>Disclaimer &amp; Liability</h2>
-        <p>The app is provided "as is" without warranties. To the maximum extent permitted by law, we are not liable for any indirect or consequential damages.</p>
-        <h2>Contact</h2>
-        <p>For questions, contact support at the email listed on the App Store page.</p>
-        <hr />
-        
-        <h2>Change Log</h2>
-        <ul>
-          <li>2025-10-08: Initial publication of SpendlyGo terms.</li>
-        </ul>
-      </article>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <div class="links">
-        <a href="#/privacy">Privacy</a>
-        <a href="#/terms">Terms</a>
-        <a href="#/contact">Contact</a>
-        <span>© <span id="year"></span> SpendlyGo</span>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    // Mobile menu functionality
-    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
-    const mobileNav = document.getElementById('mobile-nav');
-    const mobileBackdrop = document.getElementById('mobile-menu-backdrop');
-    const menuIcon = document.getElementById('menu-icon');
-
-    function toggleMobileMenu() {
-      const isOpen = mobileNav.classList.toggle('open');
-      mobileBackdrop.classList.toggle('open');
-      mobileMenuToggle.setAttribute('aria-expanded', isOpen);
-      menuIcon.textContent = isOpen ? '✕' : '☰';
-      document.body.style.overflow = isOpen ? 'hidden' : '';
-    }
-
-    mobileMenuToggle.addEventListener('click', toggleMobileMenu);
-    mobileBackdrop.addEventListener('click', toggleMobileMenu);
-
-    // Close menu when clicking nav links
-    document.querySelectorAll('#mobile-nav a').forEach(link => {
-      link.addEventListener('click', () => {
-        if (mobileNav.classList.contains('open')) {
-          toggleMobileMenu();
-        }
-      });
-    });
-
-    // Close menu on escape key
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && mobileNav.classList.contains('open')) {
-        toggleMobileMenu();
-      }
-    });
-
-    // Smooth scrolling for anchor links
-    document.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('year').textContent = new Date().getFullYear();
-      
-      // Handle anchor links (like #features, #pricing)
-      document.querySelectorAll('a[href^="#"]:not([href^="#/"])').forEach(link => {
-        link.addEventListener('click', (e) => {
-          const targetId = link.getAttribute('href').substring(1);
-          const targetEl = document.getElementById(targetId);
-          if (targetEl && !targetEl.classList.contains('page')) {
-            e.preventDefault();
-            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SpendlyGo | AI receipt scanner for freelancers on iPhone</title>
+    <meta
+      name="description"
+      content="Scan and organize receipts on iPhone, review Swiss VAT and export expenses for your accountant. Includes 10 free scans every calendar month."
+    />
+    <link
+      rel="canonical"
+      href="https://codewith-art.github.io/spendlygo-support/"
+    />
+    <link rel="icon" href="./AppIcon-20@3x.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SpendlyGo" />
+    <meta
+      property="og:title"
+      content="SpendlyGo | AI receipt scanner for freelancers on iPhone"
+    />
+    <meta
+      property="og:description"
+      content="Scan and organize receipts on iPhone, review Swiss VAT and export expenses for your accountant. Includes 10 free scans every calendar month."
+    />
+    <meta
+      property="og:url"
+      content="https://codewith-art.github.io/spendlygo-support/"
+    />
+    <meta
+      property="og:image"
+      content="https://codewith-art.github.io/spendlygo-support/assets/social.jpg"
+    />
+    <meta
+      property="og:image:alt"
+      content="SpendlyGo receipt scanner for iPhone"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="./assets/site.css" />
+    <script src="./assets/site.js" defer></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "SpendlyGo",
+            "operatingSystem": "iOS 26.0 or later",
+            "applicationCategory": "FinanceApplication",
+            "downloadUrl": "https://apps.apple.com/ch/app/spendlygo/id6754088390?l=en-GB",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CHF" }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is SpendlyGo free?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Download the app for free to scan receipts, organize expenses, review VAT and export CSV files and PDF summaries."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How many receipts can I scan?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The free allowance is 10 successful receipt scans each calendar month. Premium includes unlimited scans."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What information does it extract?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "SpendlyGo reads the merchant, date, total, tax and currency, and suggests a category. Check the fields against the receipt and correct anything before saving."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I scan a receipt offline?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Capture and on-device extraction work offline. Syncing, sending to an external destination and purchasing Premium require a connection."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where are my receipts stored?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Receipt images are stored on your iPhone. When you are signed in to iCloud and it is available to SpendlyGo, receipt data can sync automatically through your private Apple account."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I export records for my accountant?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Free includes CSV and PDF exports. Premium adds a month close ZIP with expense data, VAT summaries, a PDF report and receipt documents."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which accounting systems can I use?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use CSV with tools that accept your column format. Premium lets you configure field mappings and webhook destinations. Your receiving system needs a compatible endpoint and appropriate permissions."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I upgrade or restore a purchase?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open Settings in SpendlyGo to view monthly and yearly plans. To restore a subscription, sign in with the Apple Account used to buy it and choose Restore Purchases in the app."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens if I cancel Premium?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Premium runs until the end of your paid period. Your receipts and past packages stay on your device. Future scans and exports return to the free allowance. Manage your subscription in iPhone Settings under your name, then Subscriptions."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which iPhones are supported?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "SpendlyGo requires an iPhone running iOS 26.0 or later. Check Compatibility on the App Store from your iPhone before downloading."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I export or delete my data?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "For a full export, open Settings, then Data & Privacy, and choose Export all app data. You can also export from Insights or a receipt, or delete a receipt from your list. Review copies you have already shared separately."
+                }
+              }
+            ]
           }
-        });
-      });
-      
-      onRoute();
-    });
-    
-    // Tiny hash router for Pages (so you get /#/privacy & /#/terms URLs)
-    const routes = {
-      '/': 'page-home',
-      '/faq': 'page-faq',
-      '/contact': 'page-contact',
-      '/privacy': 'page-privacy',
-      '/terms': 'page-terms',
-    };
-    const setActive = (id) => {
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      const el = document.getElementById(id) || document.getElementById('page-home');
-      el.classList.add('active');
-      // nav highlight
-      document.querySelectorAll('[data-nav]').forEach(a => a.classList.remove('active'));
-      const active = [...document.querySelectorAll('[data-nav]')].find(a => a.getAttribute('href') === '#' + location.hash);
-      if (active) active.classList.add('active');
-      window.scrollTo({top:0,behavior:'smooth'});
-    };
-    const onRoute = () => {
-      const hash = location.hash.replace('#','') || '/';
-      setActive(routes[hash] || 'page-home');
-    };
-    window.addEventListener('hashchange', onRoute);
-
-    // Progressive enhancement: intercept Formspree responses for UX
-    function wireForm(id){
-      const form = document.getElementById(id);
-      if(!form) return;
-      const success = form.parentElement.querySelector('.success');
-      const error = form.parentElement.querySelector('.error');
-      form.addEventListener('submit', async (e)=>{
-        // If action="mailto:" let the browser handle it
-        if(form.action.startsWith('mailto:')) return;
-        e.preventDefault();
-        success && (success.style.display='none');
-        error && (error.style.display='none');
-        try{
-          const res = await fetch(form.action, { method:'POST', body: new FormData(form), headers: { 'Accept':'application/json' } });
-          if(res.ok){
-            form.reset();
-            success && (success.style.display='block');
-          }else{ throw new Error('bad'); }
-        }catch(err){
-          error && (error.style.display='block');
+        ]
+      }
+    </script>
+    <noscript
+      ><style>
+        .top .menu {
+          display: none;
         }
-      });
-    }
-    wireForm('support-form');
-    wireForm('contact-form');
-  </script>
-</body>
+        .top #navigation {
+          display: flex;
+        }
+      </style></noscript
+    >
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="./"
+          ><img
+            src="./AppIcon-20@3x.png"
+            width="34"
+            height="34"
+            alt=""
+          />SpendlyGo</a
+        ><button
+          class="menu"
+          aria-label="Menu"
+          aria-controls="navigation"
+          aria-expanded="false"
+        >
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 7h18M3 12h18M3 17h18" />
+          </svg>
+          <span>Menu</span>
+        </button>
+        <nav id="navigation" aria-label="Main">
+          <a href="./#features">Features</a
+          ><a href="./#how-it-works">How it works</a
+          ><a href="./#pricing">Pricing</a><a href="./#faq">FAQ</a
+          ><a href="./support/">Support</a>
+        </nav>
+        <a
+          class="nav-cta"
+          href="https://apps.apple.com/ch/app/spendlygo/id6754088390?l=en-GB"
+          >App Store
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 12h15m-6-6 6 6-6 6" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main">
+      <div class="wrap">
+        <section class="hero">
+          <div>
+            <p class="label">Receipt scanner for iPhone</p>
+            <h1>Receipts,<br /><em>in order.</em></h1>
+            <p class="intro">
+              Scan receipts on your iPhone. Review the details, separate
+              business expenses, and send organized records to your accountant.
+            </p>
+            <div class="actions">
+              <a
+                class="button"
+                href="https://apps.apple.com/ch/app/spendlygo/id6754088390?l=en-GB"
+                ><svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="6" y="2" width="12" height="20" rx="3" />
+                  <path d="M10 18h4" /></svg
+                >Download free on the App Store</a
+              ><a class="secondary" href="#how-it-works"
+                >See how it works
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 4v15m-6-6 6 6 6-6" /></svg
+              ></a>
+            </div>
+            <p class="fine">10 free scans every month · iOS 26.0 or later</p>
+          </div>
+          <figure class="stage">
+            <div class="sheet" aria-hidden="true">
+              <b>EXPENSE RECEIPT</b><span>SWISS RAIL</span>
+              <hr />
+              <span>Travel</span><strong>CHF 42.00</strong><i></i>
+            </div>
+            <div class="handset">
+              <img
+                src="assets/receipts.webp"
+                srcset="
+                  assets/receipts.webp       420w,
+                  assets/receipts-large.webp 680w
+                "
+                sizes="(max-width:600px) 175px, 230px"
+                alt="SpendlyGo’s searchable receipt list with merchants, categories and Swiss franc amounts"
+                width="420"
+                height="913"
+                fetchpriority="high"
+              />
+            </div>
+            <figcaption>
+              <span class="dot"></span> In the app <span>/</span> Receipt
+              library
+            </figcaption>
+          </figure>
+        </section>
+        <div class="proof">
+          <div>
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M8 3H4v5m12-5h4v5M4 16v5h4m12-5v5h-4M3 12h18" /></svg
+            ><span
+              ><b>On-device AI</b
+              ><small>Reads the details on your iPhone</small></span
+            >
+          </div>
+          <div>
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="4" y="3" width="16" height="18" rx="2" />
+              <path d="M8 3v18m3-12h6m-6 4h5" /></svg
+            ><span
+              ><b>Business &amp; personal</b
+              ><small>Keep work expenses separate</small></span
+            >
+          </div>
+          <div>
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 7V5h6l3 3h9v12H3z" /></svg
+            ><span
+              ><b>Accountant-ready exports</b
+              ><small>Share records in familiar formats</small></span
+            >
+          </div>
+        </div>
+        <section id="how-it-works" class="section">
+          <p class="label">How it works</p>
+          <h2>From scan to handoff.</h2>
+          <div class="steps">
+            <article>
+              <div class="peek">
+                <img
+                  loading="lazy"
+                  width="420"
+                  height="913"
+                  src="assets/scan.webp"
+                  alt="Options for capturing or importing a receipt"
+                />
+              </div>
+              <div class="step-title">
+                <span>01</span>
+                <h3>Scan or import</h3>
+              </div>
+              <p>Photograph a receipt or bring in an image or PDF.</p>
+            </article>
+            <article>
+              <div class="peek">
+                <img
+                  loading="lazy"
+                  width="420"
+                  height="913"
+                  src="assets/detail.webp"
+                  alt="Extracted receipt fields in the detail view"
+                />
+              </div>
+              <div class="step-title">
+                <span>02</span>
+                <h3>Check the details</h3>
+              </div>
+              <p>Review the merchant, total and tax before you save.</p>
+            </article>
+            <article>
+              <div class="peek">
+                <img
+                  loading="lazy"
+                  width="420"
+                  height="913"
+                  src="assets/receipts.webp"
+                  alt="Receipts organized by date"
+                />
+              </div>
+              <div class="step-title">
+                <span>03</span>
+                <h3>File each expense</h3>
+              </div>
+              <p>Add a category, project or note so you can find it later.</p>
+            </article>
+            <article>
+              <div class="peek">
+                <img
+                  loading="lazy"
+                  width="420"
+                  height="913"
+                  src="assets/reports.webp"
+                  alt="Report and export options in SpendlyGo"
+                />
+              </div>
+              <div class="step-title">
+                <span>04</span>
+                <h3>Share your records</h3>
+              </div>
+              <p>Export a CSV or PDF, or bundle the month with Premium.</p>
+            </article>
+          </div>
+          <a
+            id="demo-video"
+            class="textlink"
+            href="https://www.youtube.com/watch?v=NTYsmLHgi_A"
+            >Watch the product demo on YouTube ↗</a
+          >
+        </section>
+        <section class="month" id="month-close">
+          <div>
+            <p class="label">Month close · Premium</p>
+            <h2>One month.<br /><em>One handoff.</em></h2>
+            <p>
+              Review business expenses, check VAT lines and resolve possible
+              duplicates. When the month is ready, share one ZIP with your
+              accountant.
+            </p>
+            <a href="#pricing"
+              >Compare plans
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 12h15m-6-6 6 6-6 6" /></svg
+            ></a>
+          </div>
+          <div class="package">
+            <p class="label">Inside the month close ZIP</p>
+            <ul>
+              <li>
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6" /></svg
+                >Expenses CSV
+              </li>
+              <li>
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6" /></svg
+                >VAT summary
+              </li>
+              <li>
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6" /></svg
+                >PDF report
+              </li>
+              <li>
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6" /></svg
+                >Receipt documents
+              </li>
+            </ul>
+          </div>
+        </section>
+        <section id="features" class="section">
+          <p class="label">Features</p>
+          <h2>Less admin between jobs.</h2>
+          <div class="benefits">
+            <article>
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M8 3H4v5m12-5h4v5M4 16v5h4m12-5v5h-4M3 12h18" />
+              </svg>
+              <h3>Skip the retyping</h3>
+              <p>
+                Read amounts, dates and merchants from the receipt. Make
+                corrections while the purchase is fresh.
+              </p>
+            </article>
+            <article>
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="10" cy="10" r="6" />
+                <path d="m15 15 6 6" />
+              </svg>
+              <h3>Find the original</h3>
+              <p>
+                Search receipt text, merchant names or notes when a client asks
+                about a charge.
+              </p>
+            </article>
+            <article>
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="4" y="3" width="16" height="18" rx="2" />
+                <path d="M8 3v18m3-12h6m-6 4h5" />
+              </svg>
+              <h3>Review Swiss VAT</h3>
+              <p>
+                Check extracted tax lines against the original before sharing
+                expenses with your bookkeeper.
+              </p>
+            </article>
+            <article>
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 7V5h6l3 3h9v12H3z" />
+              </svg>
+              <h3>Get ahead of month end</h3>
+              <p>
+                Mark business purchases as you go. Preview the month close
+                before deciding whether to export the package.
+              </p>
+            </article>
+            <article>
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m12 2 8 3v6c0 5-4 9-8 11-4-2-8-6-8-11V5z" />
+                <path d="m8 12 3 3 5-6" />
+              </svg>
+              <h3>Choose where records go</h3>
+              <p>
+                Choose which receipts to share with your accountant and which
+                fields to send to an external destination.
+              </p>
+            </article>
+            <article>
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="m10 14 4-4m-5 6-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m0 10a4 4 0 0 0 6 0l5-5a4 4 0 0 0-6-6l-2 2"
+                  transform="translate(1 0) scale(.9)"
+                />
+              </svg>
+              <h3>Use your own tools</h3>
+              <p>
+                Take expenses into a spreadsheet, share a PDF or map fields for
+                a compatible destination.
+              </p>
+            </article>
+          </div>
+        </section>
+        <section class="split section" id="privacy-model">
+          <div>
+            <p class="label">Privacy</p>
+            <h2>Your receipts,<br /><em>in your hands.</em></h2>
+            <a class="textlink" href="privacy/">Read the privacy policy →</a>
+          </div>
+          <div class="lines">
+            <h3>On your iPhone</h3>
+            <p>
+              Receipt images, extracted details and edits are stored locally by
+              default. The app reads receipts on-device and uses no third-party
+              advertising trackers. You can export or delete records with its
+              data tools.
+            </p>
+            <h3>When iCloud is available</h3>
+            <p>
+              Receipt images are stored on your iPhone. When you are signed in
+              to iCloud and it is available to SpendlyGo, receipt data can sync
+              automatically through your private Apple account.
+            </p>
+            <h3>When you share</h3>
+            <p>
+              An export contains the records you select. An external integration
+              receives the fields and any documents included in its
+              configuration.
+            </p>
+            <h3>If you choose an external AI model</h3>
+            <p>
+              If you enable Your own model in Settings, SpendlyGo sends
+              recognized receipt text to your chosen AI provider. It masks
+              card-like numbers before sending. Receipt images stay out of the
+              model request, and the API key is stored in the device Keychain.
+            </p>
+          </div>
+        </section>
+        <section id="audience" class="section">
+          <p class="label">Built for your workflow</p>
+          <h2>From the field to the books.</h2>
+          <div class="uses">
+            <article>
+              <h3>Freelancers</h3>
+              <p>
+                File a supply receipt before leaving the shop. Find it by
+                merchant when you prepare your expenses.
+              </p>
+            </article>
+            <article>
+              <h3>Consultants</h3>
+              <p>
+                Add project context to travel and meal expenses so you can
+                explain a client charge later.
+              </p>
+            </article>
+            <article>
+              <h3>Small business owners</h3>
+              <p>
+                Separate personal purchases from business expenses and review
+                VAT at month end.
+              </p>
+            </article>
+            <article>
+              <h3>Accountants & bookkeepers</h3>
+              <p>
+                Receive structured expense data alongside the documents you need
+                to check individual entries.
+              </p>
+            </article>
+          </div>
+        </section>
+        <section class="integration">
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="m10 14 4-4m-5 6-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m0 10a4 4 0 0 0 6 0l5-5a4 4 0 0 0-6-6l-2 2"
+              transform="translate(1 0) scale(.9)"
+            />
+          </svg>
+          <div>
+            <p class="label">Advanced integrations</p>
+            <h2>Connect your accounting workflow.</h2>
+            <p>
+              Use CSV for spreadsheet or accounting imports and PDF for a
+              readable summary. With Premium, configure a custom webhook and map
+              receipt fields to your destination. QuickBooks Online and Xero
+              templates are starting points that require your endpoint details,
+              permissions and testing.
+            </p>
+          </div>
+        </section>
+        <section class="section" id="pricing">
+          <p class="label">Pricing</p>
+          <h2>Start with your next receipt.</h2>
+          <div class="plans">
+            <article>
+              <h3>Free</h3>
+              <strong>CHF 0</strong>
+              <p>For a handful of expenses each month.</p>
+              <ul>
+                <li>
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m5 12 4 4 10-10" /></svg
+                  >10 scans per calendar month
+                </li>
+                <li>
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m5 12 4 4 10-10" /></svg
+                  >Receipt review, search and categories
+                </li>
+                <li>
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m5 12 4 4 10-10" /></svg
+                  >VAT review and month close preview
+                </li>
+                <li>
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m5 12 4 4 10-10" /></svg
+                  >CSV exports and PDF summaries
+                </li>
+              </ul>
+              <a
+                class="button"
+                href="https://apps.apple.com/ch/app/spendlygo/id6754088390?l=en-GB"
+                ><svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="6" y="2" width="12" height="20" rx="3" />
+                  <path d="M10 18h4" /></svg
+                >Download free</a
+              >
+            </article>
+            <article>
+              <h3>Premium</h3>
+              <strong>Unlimited scans</strong>
+              <p>For busy months and a complete accounting handoff.</p>
+              <ul>
+                <li>
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m5 12 4 4 10-10" /></svg
+                  >Everything in Free
+                </li>
+                <li>
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m5 12 4 4 10-10" /></svg
+                  >Month close ZIP with reports and receipts
+                </li>
+                <li>
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m5 12 4 4 10-10" /></svg
+                  >Custom field mappings and destinations
+                </li>
+              </ul>
+              <p>
+                Monthly and yearly subscriptions. The Swiss storefront lists CHF
+                5.00 and CHF 39.95. Check the price and billing period in the
+                app before subscribing.
+              </p>
+            </article>
+          </div>
+          <p class="fine">
+            Apple bills and automatically renews subscriptions unless canceled
+            at least 24 hours before renewal. Manage your plan in your Apple
+            Account. Prices vary by storefront.
+          </p>
+        </section>
+        <section class="split section" id="faq">
+          <div>
+            <p class="label">FAQ</p>
+            <h2>Good to know.</h2>
+            <a class="textlink" href="support/">Contact support →</a>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>Is SpendlyGo free?</summary>
+              <p>
+                Yes. Download the app for free to scan receipts, organize
+                expenses, review VAT and export CSV files and PDF summaries.
+              </p>
+            </details>
+            <details>
+              <summary>How many receipts can I scan?</summary>
+              <p>
+                The free allowance is 10 successful receipt scans each calendar
+                month. Premium includes unlimited scans.
+              </p>
+            </details>
+            <details>
+              <summary>What information does it extract?</summary>
+              <p>
+                SpendlyGo reads the merchant, date, total, tax and currency, and
+                suggests a category. Check the fields against the receipt and
+                correct anything before saving.
+              </p>
+            </details>
+            <details>
+              <summary>Can I scan a receipt offline?</summary>
+              <p>
+                Yes. Capture and on-device extraction work offline. Syncing,
+                sending to an external destination and purchasing Premium
+                require a connection.
+              </p>
+            </details>
+            <details>
+              <summary>Where are my receipts stored?</summary>
+              <p>
+                Receipt images are stored on your iPhone. When you are signed in
+                to iCloud and it is available to SpendlyGo, receipt data can
+                sync automatically through your private Apple account.
+              </p>
+            </details>
+            <details>
+              <summary>Can I export records for my accountant?</summary>
+              <p>
+                Yes. Free includes CSV and PDF exports. Premium adds a month
+                close ZIP with expense data, VAT summaries, a PDF report and
+                receipt documents.
+              </p>
+            </details>
+            <details>
+              <summary>Which accounting systems can I use?</summary>
+              <p>
+                Use CSV with tools that accept your column format. Premium lets
+                you configure field mappings and webhook destinations. Your
+                receiving system needs a compatible endpoint and appropriate
+                permissions.
+              </p>
+            </details>
+            <details>
+              <summary>How do I upgrade or restore a purchase?</summary>
+              <p>
+                Open Settings in SpendlyGo to view monthly and yearly plans. To
+                restore a subscription, sign in with the Apple Account used to
+                buy it and choose Restore Purchases in the app.
+              </p>
+            </details>
+            <details>
+              <summary>What happens if I cancel Premium?</summary>
+              <p>
+                Premium runs until the end of your paid period. Your receipts
+                and past packages stay on your device. Future scans and exports
+                return to the free allowance. Manage your subscription in iPhone
+                Settings under your name, then Subscriptions.
+              </p>
+            </details>
+            <details>
+              <summary>Which iPhones are supported?</summary>
+              <p>
+                SpendlyGo requires an iPhone running iOS 26.0 or later. Check
+                Compatibility on the App Store from your iPhone before
+                downloading.
+              </p>
+            </details>
+            <details>
+              <summary>How do I export or delete my data?</summary>
+              <p>
+                For a full export, open Settings, then Data & Privacy, and
+                choose Export all app data. You can also export from Insights or
+                a receipt, or delete a receipt from your list. Review copies you
+                have already shared separately.
+              </p>
+            </details>
+          </div>
+        </section>
+        <section class="closing">
+          <div>
+            <p class="label">SpendlyGo for iPhone</p>
+            <h2>File your first receipt.</h2>
+            <p>Get 10 free scans each calendar month.</p>
+            <a
+              href="https://apps.apple.com/ch/app/spendlygo/id6754088390?l=en-GB"
+              ><img
+                width="150"
+                height="50"
+                loading="lazy"
+                src="assets/app-store.svg"
+                alt="Download on the App Store"
+            /></a>
+          </div>
+          <figure>
+            <a
+              href="https://apps.apple.com/ch/app/spendlygo/id6754088390?l=en-GB"
+              ><img
+                src="assets/download-qr.png"
+                width="112"
+                height="112"
+                loading="lazy"
+                alt="QR code to download SpendlyGo on the App Store"
+            /></a>
+            <figcaption>Scan with iPhone</figcaption>
+          </figure>
+        </section>
+      </div>
+    </main>
+    <footer class="wrap">
+      <a class="brand" href="./"
+        ><img
+          src="./AppIcon-20@3x.png"
+          width="34"
+          height="34"
+          alt=""
+        />SpendlyGo</a
+      >
+      <nav aria-label="Footer">
+        <a href="./support/">Support</a
+        ><a href="mailto:spendlygo@outlook.com">Email us</a
+        ><a href="./privacy/">Privacy policy</a><a href="./terms/">Terms</a
+        ><a href="https://apps.apple.com/ch/app/spendlygo/id6754088390?l=en-GB"
+          >App Store</a
+        >
+      </nav>
+      <small>© SpendlyGo</small>
+    </footer>
+  </body>
 </html>
