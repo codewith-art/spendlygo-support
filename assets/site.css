@@ -212,8 +212,8 @@ h2 {
   text-wrap: balance;
 }
 .hero h1 {
-  font-size: clamp(38px, 5.42vw, 70px);
-  line-height: 1.055;
+  font-size: clamp(29px, 4.15vw, 54px);
+  line-height: 1.09;
   letter-spacing: -0.038em;
 }
 .hero em {
@@ -637,6 +637,16 @@ article p,
   line-height: 1.2;
   letter-spacing: -0.04em;
 }
+.plans strong small {
+  font-size: 0.52em;
+  font-weight: 500;
+  letter-spacing: normal;
+  color: var(--muted);
+}
+.savings {
+  font-weight: 650;
+  color: var(--blue);
+}
 .plans ul {
   border-top: 1px solid var(--rule);
   margin: 20px 0;
@@ -845,7 +855,7 @@ textarea {
       linear-gradient(var(--paper), var(--sky));
   }
   .hero h1 {
-    font-size: clamp(36px, 11vw, 57px);
+    font-size: clamp(27px, 8.55vw, 50px);
   }
   .hero .label,
   .actions {
