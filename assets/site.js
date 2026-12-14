@@ -56,3 +56,27 @@ document.getElementById("support-form")?.addEventListener("submit", (event) => {
     "&body=" +
     encodeURIComponent(body);
 });
+
+const preview = document.getElementById("screen-preview");
+if (preview?.showModal) {
+  const previewImage = preview.querySelector(".preview-image");
+  const previewTitle = preview.querySelector("h2");
+  document.querySelectorAll(".peek").forEach((link) => {
+    link.setAttribute("aria-haspopup", "dialog");
+    link.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        return;
+      event.preventDefault();
+      const image = link.querySelector("img").cloneNode();
+      image.loading = "eager";
+      previewTitle.textContent = link
+        .closest("article")
+        .querySelector("h3").textContent;
+      previewImage.replaceChildren(image);
+      preview.showModal();
+    });
+  });
+  preview.addEventListener("click", (event) => {
+    if (event.target === preview) preview.close();
+  });
+}
